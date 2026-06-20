@@ -393,6 +393,11 @@
 #if (OBK_VARIANT == OBK_VARIANT_IRREMOTEESP)
 #undef ENABLE_DRIVER_DDP
 #define ENABLE_DRIVER_IRREMOTEESP				1
+// Re-enable TuyaMCU for this variant: the AHT20 temp/humidity sensor is read
+// through the device MCU (dpID 101 = temperature/10, 102 = humidity), so this
+// build needs both IRremoteESP8266 and TuyaMCU. The block above (~L390) does
+// "#undef ENABLE_DRIVER_TUYAMCU" for IRREMOTEESP; this define runs later, so it wins.
+#define ENABLE_DRIVER_TUYAMCU					1
 #endif
 
 #if (OBK_VARIANT == OBK_VARIANT_SENSORS || OBK_VARIANT == OBK_VARIANT_BATTERY)
